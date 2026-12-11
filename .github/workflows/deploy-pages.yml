@@ -31,8 +31,8 @@ jobs:
         env:
           VITE_BASE: /vehicle-tracker/
           VITE_SITE_URL: https://jawadiftikhar-dev.github.io/vehicle-tracker
-      - name: SPA fallback for GitHub Pages
-        run: cp dist/index.html dist/404.html
+      - name: SPA route fallbacks for GitHub Pages
+        run: node scripts/create-route-fallbacks.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -166,7 +166,7 @@ Per-route title, description, canonical and Open Graph tags; JSON-LD for the web
 
 ## Deployment (GitHub Pages)
 
-The workflow in `.github/workflows/deploy-pages.yml` runs lint, tests and the production build, then deploys `dist/` to GitHub Pages on every push to `main`. Vite is built with `VITE_BASE=/vehicle-tracker/` and the router uses the matching basename. `dist/404.html` is a copy of the app shell so deep links resolve.
+The workflow in `.github/workflows/deploy-pages.yml` runs lint, tests and the production build, then deploys `dist/` to GitHub Pages on every push to `main`. Vite is built with `VITE_BASE=/vehicle-tracker/` and the router uses the matching basename. `scripts/create-route-fallbacks.mjs` copies the app shell into each route directory (and `404.html`) so deep links return a real 200 response instead of a soft 404.
 
 Repository settings: **Settings → Pages → Source: GitHub Actions**.
 
