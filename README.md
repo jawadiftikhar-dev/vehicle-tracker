@@ -1,91 +1,175 @@
 # Fleet Tracker
 
-[![Deploy to Netlify](https://github.com/jawadiftikhar-dev/vehicle-tracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/jawadiftikhar-dev/vehicle-tracker/actions/workflows/deploy.yml)
+**A free, open-source live fleet tracking dashboard** built with React, Leaflet, Node and WebSocket. It pairs a full product site with a working dispatch console: 400 simulated vehicles moving in real time on a map, in a searchable fleet table and in a telemetry drawer.
 
-A full-stack fleet monitoring dashboard: 400 vehicles streamed in real time over WebSocket, rendered in a virtualised React list, plotted on a Leaflet map, with URL-synced filters, accessible keyboard navigation, and an offline banner.
+- **Live demo:** https://jawadiftikhar-dev.github.io/vehicle-tracker/
+- **Source / download:** https://github.com/jawadiftikhar-dev/vehicle-tracker
+- **Author:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
+- **License:** MIT
 
-## Live demo
-
-**[https://vehicle-tracker-project.netlify.app/](https://vehicle-tracker-project.netlify.app/)**
-
-> The backend runs on Render's free tier and may take **30–60 seconds** to wake up after 15 minutes of inactivity. The dashboard shows a loading state during the cold start.
-
----
-
-## Table of contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Tech stack](#tech-stack)
-- [Project structure](#project-structure)
-- [Local development](#local-development)
-- [Environment variables](#environment-variables)
-- [API endpoints](#api-endpoints)
-- [Deployment](#deployment)
-- [Testing](#testing)
-- [Security](#security)
-- [Performance](#performance)
-- [Case study](#case-study)
-- [Handover guide](#handover-guide)
-- [Troubleshooting](#troubleshooting)
+> On the GitHub Pages demo the API server is not running, so the console automatically switches to a local simulation in the browser. Run it locally (or on a Node host) for the real REST + WebSocket feed. Either way the data is simulated and resets on reload.
 
 ---
 
-## Overview
+## Hire the developer / make it yours
 
-Fleet Tracker is a two-process application:
+Want a **fully customized website** with premium design and real integrations? This project is meant to be a starting point, not a ceiling.
 
-- **Backend** — Node + Express server that generates 400 vehicle records, serves them over `GET /api/vehicles`, and broadcasts a random position update every 5 seconds over `ws://localhost:4000/positions`.
-- **Frontend** — React + Vite single-page app that fetches the list, renders it with `react-window` for smooth scrolling, plots markers on a Leaflet map, and updates rows and markers live from the WebSocket feed.
+- **Hire me:** https://www.jawadiftikhar.com#contact
+- **Email:** [hello@jawadiftikhar.com](mailto:hello@jawadiftikhar.com)
+- **WhatsApp:** [+92 307 698 7496](https://wa.me/923076987496)
+- **All projects:** https://www.jawadiftikhar.com/projects
+- **Website:** https://www.jawadiftikhar.com
 
-The design choices (WebSocket vs SSE, virtualisation strategy, per-id store) are documented in [`decision-log.md`](./decision-log.md).
-
----
-
-## Features
-
-### Backend (Task 1)
-- `GET /api/vehicles` returns **400 generated vehicle records** (`id`, `status`, `lat`, `lng`, `speed`, `region`).
-- `ws://localhost:4000/positions` broadcasts a position update for a random vehicle every **5 seconds**.
-- `scripts/generateVehicles.js` produces realistic region-aware sample data.
-- Trade-off analysis in [`decision-log.md`](./decision-log.md) explains why WebSocket was chosen over SSE.
-
-### Frontend — list (Task 2)
-- **Virtualised list** with `react-window` — all 400 vehicles scroll smoothly at 60 fps because only visible rows are mounted.
-- **URL-synced filters** for `status` and `region` — changing a filter updates `?status=&region=`, and reloading the page restores the same filter.
-- **Accessible rows** — `role="listitem"`, `aria-label`, `aria-setsize`, `aria-posinset`, roving `tabIndex`, and Arrow Up/Down navigation.
-
-### Frontend — live updates (Task 3)
-- **Per-id WebSocket updates** — a message for `VH-0047` re-renders only that row, verified in React DevTools Profiler. The mechanism lives in `ui/src/store/vehicleStore.js` (per-id listener map) and `ui/src/components/VehicleRow.jsx` (`useSyncExternalStore`).
-- **Leaflet map** (`MapPanel`) shows markers for the focused vehicle and its neighbours, moving in real time as positions change.
-- **Focus ↔ marker sync** — Arrow-key navigation in the list highlights the matching marker on the map via shared `focusedId` state.
-- **Offline banner** — `OfflineBanner` appears at the top of the page when the WebSocket disconnects and disappears on reconnect.
-
-### Security & quality (Task 4)
-- **Lighthouse reports** committed in [`reports/pre-audit.json`](./reports/pre-audit.json) and [`reports/post-audit.json`](./reports/post-audit.json).
-- **Content-Security-Policy** header served via `netlify.toml` — `script-src 'self'`, no `'unsafe-inline'`.
-- **DOMPurify sanitization** — every dynamic HTML insertion in `app.js` and any React `dangerouslySetInnerHTML` is sanitized.
-- **Jest unit tests** — 7 tests covering the vehicle parser (`parseVehicle`) and position updates (`applyPositionUpdate`).
-
-### CI/CD (Task 5)
-- **GitHub Actions** workflow builds the UI and deploys to Netlify on every push to `main`.
-- **Backend URL override** via the `VITE_API_BASE` environment variable — the same code runs against `localhost:4000` in dev and a Render URL in production.
-- **Case study** in [`reports/case-study.md`](./reports/case-study.md) covering problem, solution, metrics, and trade-offs.
-- **Handover guide** in [`HANDOVER.md`](./HANDOVER.md) covering local + Render setup.
+I build complete products: marketing sites, dashboards, APIs, integrations and design systems.
 
 ---
+
+## What is in the box
+
+- **Product site** - Home, Platform, Solutions, Pricing, Docs, About, Contact, Privacy, Terms and a 404 page.
+- **Live console** (`/dashboard`) - fleet map, KPI row, searchable/sortable/paginated table, status and region filters, vehicle drawer, connection state and URL-synced views.
+- **API** - REST snapshot, WebSocket position stream, fleet summary, regions, health and a validated contact endpoint.
+- **Static mode** - if the API is unreachable (e.g. GitHub Pages), the console runs a browser-side simulation from the same fleet module, and the contact form offers a mailto fallback.
+- **Design system** - OKLCH tokens, Space Grotesk + IBM Plex Mono (self-hosted), a dark dispatch-console identity with paper editorial bands. See `DESIGN.md`.
 
 ## Tech stack
 
 | Layer | Technology |
-|---|---|
-| Backend | Node.js, Express, `ws` (WebSocket) |
-| Frontend | React 18, Vite, `react-window`, `react-leaflet`, `react-router-dom` |
-| Security | DOMPurify, CSP via `netlify.toml` |
-| Testing | Jest, Babel, `jest-environment-jsdom` |
-| CI/CD | GitHub Actions, Netlify CLI |
-| Hosting | Netlify (frontend), Render free tier (backend) |
+| --- | --- |
+| UI | React 19, React Router, Vite |
+| Map | Leaflet + CARTO dark tiles |
+| API | Node.js, Express 5, `ws` |
+| Shared data | `shared/fleet.js` (seeded generation, movement, summary) |
+| Type | Space Grotesk Variable, IBM Plex Mono (Fontsource) |
+| Tests | Vitest |
+| Quality | ESLint 9 flat config |
 
----
+## Quick start
+
+Requires Node.js 20+.
+
+```bash
+git clone https://github.com/jawadiftikhar-dev/vehicle-tracker.git
+cd vehicle-tracker
+npm install
+npm run dev
+```
+
+- Web app: http://localhost:5173
+- API: http://localhost:4000/api/health
+- WebSocket: ws://localhost:4000/positions
+
+The Vite dev server proxies `/api` and `/positions` to the API on port 4000.
+
+### Production build
+
+```bash
+npm run build   # builds the SPA into dist/
+npm start       # Express serves dist/ and the API on port 4000
+```
+
+Then open http://localhost:4000.
+
+### Checks
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run check   # all three
+```
+
+## Pages and routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Product overview and live signal board |
+| `/platform` | Capabilities, principles and architecture |
+| `/solutions` | Use cases by fleet type |
+| `/pricing` | Plans, comparison table and FAQ |
+| `/docs` | Developer documentation: REST, WebSocket, data model |
+| `/about` | Story, principles and demo notes |
+| `/contact` | Validated contact form with direct-contact details |
+| `/dashboard` | Live fleet console |
+| `/privacy`, `/terms` | Demo policies |
+| `*` | 404 “Signal lost” page |
+
+## API
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/api/health` | Liveness, fleet size, tick cadence, uptime |
+| GET | `/api/vehicles` | Full fleet; optional `?status=` and `?region=` |
+| GET | `/api/vehicles/:id` | One vehicle or 404 |
+| GET | `/api/fleet/summary` | Counts by status and region, average speed |
+| GET | `/api/regions` | Region names |
+| POST | `/api/contact` | Validates a message; acknowledges without storing |
+| WS | `/positions` | `hello` frame, then `positions` batches every 2s |
+
+Vehicle shape:
+
+```json
+{
+  "id": "VH-0047",
+  "plate": "FT-4821",
+  "model": "Mercedes Sprinter",
+  "type": "Van",
+  "driver": "A. Rahman",
+  "status": "active",
+  "region": "North",
+  "lat": 31.582,
+  "lng": 74.362,
+  "heading": 128,
+  "speed": 54.2,
+  "odometer": 128400,
+  "fuel": 72,
+  "lastSeen": "2026-12-11T09:14:22.000Z"
+}
+```
 
 ## Project structure
+
+```
+vehicleTracker-webApp/
+├── server/
+│   └── index.js          Express app, REST routes, WebSocket tick
+├── shared/
+│   └── fleet.js          Seeded fleet generation, movement, summary (server + browser)
+├── src/
+│   ├── components/       dashboard, forms, layout, ui
+│   ├── hooks/            useFleet, usePageMeta, useUtcClock
+│   ├── lib/              API client, fleet helpers, site constants
+│   ├── pages/            One component per route
+│   └── styles/           Tokens, base, layout, components, pages, dashboard
+├── public/               Favicon, OG card, robots.txt, sitemap.xml, llms.txt
+├── .github/workflows/    GitHub Pages deployment
+├── DESIGN.md             Brief, three directions, chosen identity
+└── index.html            Base document head
+```
+
+## Design and accessibility
+
+- Semantic landmarks, a skip link and one `h1` per page.
+- Keyboard-operable console; the fleet table is the accessible alternative to the map.
+- Native `<dialog>` for the vehicle drawer and mobile menu, so focus management is built in.
+- Visible `:focus-visible` styles, labelled inputs, `aria-invalid` + described errors.
+- Status is never conveyed by colour alone.
+- `prefers-reduced-motion` removes non-essential animation.
+- WCAG 2.2 AA contrast targets.
+
+Lighthouse on the production build scores **100** for Accessibility, SEO and Best Practices.
+
+## SEO
+
+Per-route title, description, canonical and Open Graph tags; JSON-LD for the website and the software application; `robots.txt`, `sitemap.xml` and `llms.txt`. The GitHub Pages origin is the default; set `VITE_SITE_URL` and update the origin in `public/robots.txt` and `public/sitemap.xml` if you deploy elsewhere.
+
+## Deployment (GitHub Pages)
+
+The workflow in `.github/workflows/deploy-pages.yml` runs lint, tests and the production build, then deploys `dist/` to GitHub Pages on every push to `main`. Vite is built with `VITE_BASE=/vehicle-tracker/` and the router uses the matching basename. `dist/404.html` is a copy of the app shell so deep links resolve.
+
+Repository settings: **Settings → Pages → Source: GitHub Actions**.
+
+## License
+
+MIT © 2026 Jawad Iftikhar. Use it, modify it, ship it.

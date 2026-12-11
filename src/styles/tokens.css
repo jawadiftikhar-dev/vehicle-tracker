@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Fleet Tracker design tokens
+   The identity is a night-shift dispatch console: graphite surfaces, warm
+   paper bands, signal amber, beacon green and mono telemetry labels.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --ink-950: oklch(0.15 0.015 255);
+  --ink-925: oklch(0.17 0.016 255);
+  --ink-900: oklch(0.19 0.018 255);
+  --ink-850: oklch(0.215 0.019 255);
+  --ink-800: oklch(0.24 0.02 255);
+  --ink-700: oklch(0.32 0.02 255);
+  --ink-600: oklch(0.42 0.018 255);
+  --paper: oklch(0.955 0.012 95);
+  --paper-2: oklch(0.92 0.014 95);
+  --paper-3: oklch(0.875 0.016 95);
+
+  /* Text */
+  --text: oklch(0.94 0.008 95);
+  --text-muted: oklch(0.73 0.015 250);
+  --text-faint: oklch(0.63 0.015 250);
+  --ink-on-paper: oklch(0.22 0.02 255);
+  --ink-on-paper-muted: oklch(0.47 0.02 255);
+  --ink-on-paper-faint: oklch(0.46 0.02 255);
+
+  /* Lines */
+  --line: oklch(0.3 0.018 255);
+  --line-strong: oklch(0.4 0.02 255);
+  --line-paper: oklch(0.84 0.015 95);
+  --line-paper-strong: oklch(0.72 0.018 95);
+
+  /* Signals */
+  --signal: oklch(0.8 0.16 80);
+  --signal-strong: oklch(0.86 0.17 85);
+  --signal-soft: oklch(0.8 0.16 80 / 0.14);
+  --beacon: oklch(0.78 0.15 155);
+  --beacon-soft: oklch(0.78 0.15 155 / 0.14);
+  --alert: oklch(0.67 0.19 28);
+  --alert-soft: oklch(0.67 0.19 28 / 0.15);
+  --info: oklch(0.75 0.11 230);
+  --info-soft: oklch(0.75 0.11 230 / 0.14);
+  --violet: oklch(0.72 0.13 300);
+  --violet-soft: oklch(0.72 0.13 300 / 0.15);
+
+  /* Type */
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+  --step--2: clamp(0.69rem, 0.66rem + 0.12vw, 0.75rem);
+  --step--1: clamp(0.8rem, 0.77rem + 0.14vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --step-2: clamp(1.4rem, 1.27rem + 0.65vw, 1.75rem);
+  --step-3: clamp(1.7rem, 1.45rem + 1.1vw, 2.3rem);
+  --step-4: clamp(2.1rem, 1.7rem + 1.9vw, 3.1rem);
+  --step-5: clamp(2.6rem, 1.9rem + 3.3vw, 4.4rem);
+  --step-6: clamp(3rem, 2rem + 5vw, 5.8rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Structure */
+  --container: 1280px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --section: clamp(4rem, 9vw, 7.5rem);
+  --header-h: 6rem;
+
+  /* Shape */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration: 240ms;
+  --duration-slow: 420ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

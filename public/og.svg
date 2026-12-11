@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Fleet Tracker social card">
+  <rect width="1200" height="630" fill="#0f1216"/>
+  <g stroke="#242a31" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200"/>
+    <path d="M120 0v630M240 0v630M360 0v630M480 0v630M600 0v630M720 0v630M840 0v630M960 0v630M1080 0v630"/>
+  </g>
+  <path d="M80 540 C 240 500, 300 300, 470 330 S 760 210, 900 170 S 1080 210, 1120 120" fill="none" stroke="#f2b134" stroke-width="3" stroke-dasharray="10 10"/>
+  <circle cx="470" cy="330" r="8" fill="#4fd18b"/>
+  <circle cx="900" cy="170" r="8" fill="#f2b134"/>
+  <circle cx="1120" cy="120" r="8" fill="#e0574a"/>
+  <text x="80" y="120" font-family="monospace" font-size="20" letter-spacing="4" fill="#8b939e">FLEET TRACKER / FREE + OPEN SOURCE</text>
+  <text x="76" y="300" font-family="Arial, sans-serif" font-weight="700" font-size="86" fill="#f3f0e8">Every vehicle,</text>
+  <text x="76" y="396" font-family="Arial, sans-serif" font-weight="700" font-size="86" fill="#f3f0e8">one clear signal.</text>
+  <text x="80" y="470" font-family="monospace" font-size="22" fill="#8b939e">400 VEHICLES · 5 REGIONS · 2s REFRESH</text>
+  <text x="1120" y="584" text-anchor="end" font-family="monospace" font-size="20" fill="#f2b134">JAWADIFTIKHAR.COM · MIT</text>
+</svg>

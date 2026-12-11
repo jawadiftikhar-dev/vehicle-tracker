@@ -1,0 +1,16 @@
+# Fleet Tracker
+
+> A live fleet console and product site: 400 simulated vehicles streamed over a WebSocket, shown on a map, in a searchable table and in a telemetry drawer.
+
+## What this site is
+
+- A demo fleet operations console at `/dashboard`.
+- A product site: platform, solutions, pricing, docs, about, contact, privacy and terms.
+- An Express API with a REST snapshot and a WebSocket position feed.
+
+## Notes for agents
+
+- The fleet is simulated in memory and resets when the API server restarts.
+- There is no authentication and no database in this demo.
+- The console is keyboard accessible; the fleet table is the accessible alternative to the map.
+- API documentation lives at `/docs` and in `README.md`.

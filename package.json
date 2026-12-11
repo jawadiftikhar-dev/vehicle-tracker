@@ -1,14 +1,58 @@
 {
-  "name": "vehicle-tracker",
-  "version": "1.0.0",
+  "name": "vehicletracker-webapp",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "main": "server.js",
+  "description": "Fleet Tracker - free open-source real-time fleet tracking dashboard, product site and API.",
+  "homepage": "https://jawadiftikhar-dev.github.io/vehicle-tracker/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jawadiftikhar-dev/vehicle-tracker.git"
+  },
+  "author": "Jawad Iftikhar (https://www.jawadiftikhar.com)",
+  "license": "MIT",
+  "keywords": [
+    "fleet-management",
+    "vehicle-tracking",
+    "fleet-tracker",
+    "fleet-dashboard",
+    "react-dashboard",
+    "leaflet",
+    "websocket",
+    "open-source",
+    "free-template"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node server.js",
-    "generate": "node scripts/generateVehicles.js"
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"node server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run test && npm run build"
   },
   "dependencies": {
-    "express": "^4.19.2",
-    "ws": "^8.18.0"
+    "@fontsource-variable/space-grotesk": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "express": "^5.1.0",
+    "leaflet": "^1.9.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "globals": "^16.5.0",
+    "vite": "^7.2.2",
+    "vitest": "^4.0.8"
   }
 }
