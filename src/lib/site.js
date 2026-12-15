@@ -15,7 +15,7 @@ export const SITE = {
   tagline: 'Every vehicle, one clear signal.',
   description:
     'Fleet Tracker is a free, open-source live fleet tracking dashboard built with React, Leaflet and a WebSocket feed. Map, searchable fleet table and telemetry drawer included.',
-  url: import.meta.env.VITE_SITE_URL || 'https://jawadiftikhar-dev.github.io/vehicle-tracker',
+  url: import.meta.env.VITE_SITE_URL || 'https://fleettracker.jawadiftikhar.com',
   github: REPO_URL,
   centre: { lat: 31.5204, lng: 74.3587 },
 };

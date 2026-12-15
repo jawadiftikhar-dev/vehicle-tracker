@@ -2,7 +2,7 @@
 
 **A free, open-source live fleet tracking dashboard** built with React, Leaflet, Node and WebSocket. It pairs a full product site with a working dispatch console: 400 simulated vehicles moving in real time on a map, in a searchable fleet table and in a telemetry drawer.
 
-- **Live demo:** https://jawadiftikhar-dev.github.io/vehicle-tracker/
+- **Live demo:** https://fleettracker.jawadiftikhar.com/
 - **Source / download:** https://github.com/jawadiftikhar-dev/vehicle-tracker
 - **Author:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
 - **License:** MIT
@@ -162,13 +162,13 @@ Lighthouse on the production build scores **100** for Accessibility, SEO and Bes
 
 ## SEO
 
-Per-route title, description, canonical and Open Graph tags; JSON-LD for the website and the software application; `robots.txt`, `sitemap.xml` and `llms.txt`. The GitHub Pages origin is the default; set `VITE_SITE_URL` and update the origin in `public/robots.txt` and `public/sitemap.xml` if you deploy elsewhere.
+Per-route title, description, canonical and Open Graph tags; JSON-LD for the website and the software application; `robots.txt`, `sitemap.xml` and `llms.txt`. The custom domain `https://fleettracker.jawadiftikhar.com` is the default; set `VITE_SITE_URL` and update the origin in `public/robots.txt` and `public/sitemap.xml` if you deploy elsewhere.
 
 ## Deployment (GitHub Pages)
 
-The workflow in `.github/workflows/deploy-pages.yml` runs lint, tests and the production build, then deploys `dist/` to GitHub Pages on every push to `main`. Vite is built with `VITE_BASE=/vehicle-tracker/` and the router uses the matching basename. `scripts/create-route-fallbacks.mjs` copies the app shell into each route directory (and `404.html`) so deep links return a real 200 response instead of a soft 404.
+The workflow in `.github/workflows/deploy-pages.yml` runs lint, tests and the production build, then deploys `dist/` to GitHub Pages on every push to `main`. Vite is built for the custom-domain root (`VITE_BASE=/`) and the router uses the matching basename. `scripts/create-route-fallbacks.mjs` copies the app shell into each route directory (and `404.html`) so deep links return a real 200 response instead of a soft 404.
 
-Repository settings: **Settings → Pages → Source: GitHub Actions**.
+Repository settings: **Settings → Pages → Source: GitHub Actions**, custom domain `fleettracker.jawadiftikhar.com`. The DNS record is a `CNAME` from `fleettracker` to `jawadiftikhar-dev.github.io`.
 
 ## License
 

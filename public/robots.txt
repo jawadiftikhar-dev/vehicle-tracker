@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jawadiftikhar-dev.github.io/vehicle-tracker/sitemap.xml
+Sitemap: https://fleettracker.jawadiftikhar.com/sitemap.xml

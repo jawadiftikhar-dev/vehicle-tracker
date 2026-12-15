@@ -97,4 +97,4 @@ The mono “signal line”: coordinates, timestamps and counts rendered in IBM P
 
 ## Open questions
 
-- Deployment origin is resolved to the GitHub Pages project URL (`https://jawadiftikhar-dev.github.io/vehicle-tracker/`) and can be overridden with `VITE_SITE_URL`.
+- Deployment origin is resolved to the custom domain (`https://fleettracker.jawadiftikhar.com/`) and can be overridden with `VITE_SITE_URL`.

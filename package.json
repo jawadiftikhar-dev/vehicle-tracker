@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Fleet Tracker - free open-source real-time fleet tracking dashboard, product site and API.",
-  "homepage": "https://jawadiftikhar-dev.github.io/vehicle-tracker/",
+  "homepage": "https://fleettracker.jawadiftikhar.com/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jawadiftikhar-dev/vehicle-tracker.git"

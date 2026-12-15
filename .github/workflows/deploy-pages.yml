@@ -29,8 +29,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_BASE: /vehicle-tracker/
-          VITE_SITE_URL: https://jawadiftikhar-dev.github.io/vehicle-tracker
+          VITE_BASE: /
+          VITE_SITE_URL: https://fleettracker.jawadiftikhar.com
       - name: SPA route fallbacks for GitHub Pages
         run: node scripts/create-route-fallbacks.mjs
       - uses: actions/configure-pages@v5
