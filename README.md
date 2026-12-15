@@ -1,5 +1,8 @@
 # Fleet Tracker
 
+[![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadiftikhar-dev/vehicle-tracker/archive/refs/heads/main.zip)
+Prefer to browse the code? [Open the repository](https://github.com/jawadiftikhar-dev/vehicle-tracker).
+
 **A free, open-source live fleet tracking dashboard** built with React, Leaflet, Node and WebSocket. It pairs a full product site with a working dispatch console: 400 simulated vehicles moving in real time on a map, in a searchable fleet table and in a telemetry drawer.
 
 - **Live demo:** https://fleettracker.jawadiftikhar.com/
@@ -173,3 +176,11 @@ Repository settings: **Settings → Pages → Source: GitHub Actions**, custom d
 ## License
 
 MIT © 2026 Jawad Iftikhar. Use it, modify it, ship it.
+
+---
+
+## License and asset ownership
+
+The source code is MIT licensed - see [LICENSE](LICENSE).
+
+All custom resources - imagery, brand marks, editorial content and other original assets - are the property of Fleet Tracker and are licensed by [Jawad Iftikhar](https://www.jawadiftikhar.com). They are not covered by the MIT license and may not be reused without written permission.

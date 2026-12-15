@@ -8,3 +8,9 @@ coverage/
 .env.*.local
 .DS_Store
 Thumbs.db
+
+# --- standard ignores ---
+out/
+.next/
+.playwright-mcp/
+*.tsbuildinfo
