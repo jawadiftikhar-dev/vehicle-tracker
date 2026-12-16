@@ -68,6 +68,7 @@ export default function Footer() {
           <a href={REPO_URL} target="_blank" rel="noreferrer noopener">
             Download source
           </a>
+                <a href="https://docs.jawadiftikhar.com/docs/fleet-tracker.html">Documentation</a>
         </div>
       </div>
     </footer>

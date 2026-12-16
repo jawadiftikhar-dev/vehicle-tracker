@@ -2,6 +2,7 @@
 
 [![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadiftikhar-dev/vehicle-tracker/archive/refs/heads/main.zip)
 Prefer to browse the code? [Open the repository](https://github.com/jawadiftikhar-dev/vehicle-tracker).
+> **Full documentation:** [docs.jawadiftikhar.com/docs/fleet-tracker.html](https://docs.jawadiftikhar.com/docs/fleet-tracker.html) - setup, customisation, deployment and connecting real data.
 
 **A free, open-source live fleet tracking dashboard** built with React, Leaflet, Node and WebSocket. It pairs a full product site with a working dispatch console: 400 simulated vehicles moving in real time on a map, in a searchable fleet table and in a telemetry drawer.
 
