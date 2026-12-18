@@ -31,8 +31,8 @@ jobs:
         env:
           VITE_BASE: /
           VITE_SITE_URL: https://fleettracker.jawadiftikhar.com
-      - name: SPA route fallbacks for GitHub Pages
-        run: node scripts/create-route-fallbacks.mjs
+      - name: Prerender public routes to real static HTML
+        run: cp dist/index.html dist/404.html && node scripts/prerender.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

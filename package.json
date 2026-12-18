@@ -33,7 +33,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "check": "npm run lint && npm run test && npm run build",
-    "qa": "node scripts/qa.mjs"
+    "qa": "node scripts/qa.mjs",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",
@@ -53,6 +54,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^16.5.0",
+    "puppeteer-core": "^26.3.0",
     "vite": "^7.2.2",
     "vitest": "^4.0.8"
   }
